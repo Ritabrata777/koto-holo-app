@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+node_modules
+dist
+docs
+tests
+schema.sql
+
+mobile/
+src-tauri/
+dist-android/

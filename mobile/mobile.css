@@ -1,0 +1,4 @@
+.mobile-toolbar { width: min(100% - 24px, 440px); margin: 0 auto; display: flex; justify-content: flex-end; }
+.mobile-invite { width: min(100% - 24px, 420px); margin: auto; padding: 22px; background: var(--paper); color: var(--ink); border: 0; }
+.mobile-invite::backdrop { background: rgba(22, 24, 28, .42); }
+.mobile-invite .form { margin-top: 14px; }

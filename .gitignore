@@ -1,0 +1,23 @@
+# Design-process files and reel stills stay local
+.impeccable/
+screenshots/
+PRODUCT.md
+DESIGN.md
+DESIGN.json
+.claude/
+node_modules/
+.env
+.env.*
+*.log
+supabase/
+.vercel/
+dist/
+.vercel
+
+dist-android/
+src-tauri/target/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/build/
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/app/src/main/jniLibs/
+src-tauri/gen/android/local.properties

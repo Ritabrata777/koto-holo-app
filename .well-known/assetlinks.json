@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.kotoholo.mobile",
+      "sha256_cert_fingerprints": [
+        "F0:BE:63:3F:26:5F:92:1D:8D:2E:82:1F:28:AE:C6:66:C2:FC:BE:9E:2C:AE:1A:CA:0E:2A:05:2A:E2:B7:F6:74"
+      ]
+    }
+  }
+]

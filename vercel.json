@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/join/:token([A-Za-z0-9_-]{24,64})",
+      "destination": "/#/t/:token",
+      "permanent": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Koto Holo",
+  "version": "1.0.1",
+  "identifier": "app.kotoholo.mobile",
+  "build": {
+    "beforeDevCommand": { "script": "npm run build:android-ui", "wait": true },
+    "beforeBuildCommand": "npm run build:android-ui",
+    "frontendDist": "../dist-android"
+  },
+  "app": {
+    "windows": [{ "title": "Koto Holo", "width": 450, "height": 800 }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: ipc: http://ipc.localhost https://yrjaqjluvqkqyfkbrfyq.supabase.co wss://yrjaqjluvqkqyfkbrfyq.supabase.co"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "android": { "minSdkVersion": 29 }
+  }
+}
