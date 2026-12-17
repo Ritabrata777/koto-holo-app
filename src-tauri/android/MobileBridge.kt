@@ -174,6 +174,57 @@ class MobileBridge(private val host: Activity) : Plugin(host) {
     }
 
     @Command
+    fun appVersion(invoke: Invoke) {
+        val result = JSObject()
+        result.put("code", BuildConfig.VERSION_CODE)
+        result.put("name", BuildConfig.VERSION_NAME)
+        result.put("upgraded", UpgradeHistory.pending(host))
+        invoke.resolve(result)
+    }
+
+    @Command
+    fun notesShown(invoke: Invoke) {
+        UpgradeHistory.record(host)
+        invoke.resolve()
+    }
+
+    @Command
+    fun downloadProgress(invoke: Invoke) {
+        val result = JSObject()
+        result.put("percent", ApkUpdate.progress)
+        invoke.resolve(result)
+    }
+
+    @Command
+    fun downloadUpdate(invoke: Invoke) {
+        val minimum = invoke.parseArgs(UpdateArgs::class.java).minimum
+        io.launch {
+            try {
+                ApkUpdate.download(host, minimum)
+                invoke.resolve()
+            } catch (_: Exception) {
+                invoke.reject("Could not download or verify the update.")
+            }
+        }
+    }
+
+    @Command
+    fun installUpdate(invoke: Invoke) {
+        val minimum = invoke.parseArgs(UpdateArgs::class.java).minimum
+        io.launch {
+            try {
+                val (intent, settings) = ApkUpdate.installIntent(host, minimum)
+                kotlinx.coroutines.withContext(Dispatchers.Main) { host.startActivity(intent) }
+                val result = JSObject()
+                result.put("settings", settings)
+                invoke.resolve(result)
+            } catch (_: Exception) {
+                invoke.reject("Could not launch the installer.")
+            }
+        }
+    }
+
+    @Command
     fun pay(invoke: Invoke) {
         main.launch {
             try {
