@@ -13,7 +13,8 @@ async fn mobile_action(
 ) -> Result<serde_json::Value, String> {
     match action.as_str() {
         "session" | "token" | "signIn" | "signOut" | "pay" | "shareInvite" | "savePng"
-        | "haptic" | "takeInvite" => bridge
+        | "haptic" | "takeInvite" | "appVersion" | "downloadUpdate" | "downloadProgress"
+        | "installUpdate" | "notesShown" => bridge
             .0
             .run_mobile_plugin_async(&action, payload)
             .await
