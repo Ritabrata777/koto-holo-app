@@ -2,3 +2,6 @@
 .mobile-invite { width: min(100% - 24px, 420px); margin: auto; padding: 22px; background: var(--paper); color: var(--ink); border: 0; }
 .mobile-invite::backdrop { background: rgba(22, 24, 28, .42); }
 .mobile-invite .form { margin-top: 14px; }
+.version-gate { min-height: 90vh; display: grid; place-items: center; }
+.version-gate .receipt { display: grid; gap: 18px; padding: 30px 24px; text-align: center; line-height: 1.5; overflow-wrap: anywhere; }
+.version-gate progress { width: 100%; height: 8px; accent-color: var(--plate); }
