@@ -27,3 +27,22 @@ The customized Android Studio project is already in `src-tauri/gen/android`. Ope
 New invites use `https://kotoholo.vercel.app/join/<token>`. Android App Links open them in Koto Holo on devices where link handling is enabled. If an invite opens in a browser, including older `/#/t/` links, tap **Open in Koto Holo app**. The website's `.well-known/assetlinks.json` lists the certificate fingerprint for the current APK. Update that list when distributing an APK signed by a different certificate.
 
 The app passes payment details to the selected UPI app for the user to review and authorize.
+
+## Mandatory Android updates
+
+Version 1.0.2 is the first APK with the update screen. Earlier installations need one manual upgrade. Apply migrations/007_android_policy.sql once on existing databases. The app checks the minimum code before launching, when returning to the foreground, when connectivity returns, and every five minutes while visible. A failed initial check blocks startup until retry. A failure during an approved session leaves it running until the next successful check. This is a client feature and does not secure the API against modified clients.
+
+Version 1.0.3 adds the in-app downloader for sideloaded builds. Version 1.0.2 still opens the release page. Add the new version and its notes to releaseNotes in mobile/main.jsx before building. The notes are packaged in the APK and shown once after a confirmed upgrade. Fresh installations, failed downloads, cancelled installations and ordinary launches skip them.
+
+For each mandatory release, build with a higher Android version code and the same signing certificate. Verify the APK installs over the previous version. Name the download asset exactly Koto-Holo.apk. Publish it as the latest stable release at https://github.com/Ritabrata777/koto-holo-app/releases/latest and verify the download while signed out. Only then change minimum_code in the single hs_android_policy row in Supabase. Use the versionCode in Android output-metadata.json. For example, after publishing version 1.0.3 with code 1000003, run in SQL Editor
+
+```sql
+update public.hs_android_policy set minimum_code = 1000003 where singleton returning minimum_code;
+```
+
+To undo the block for 1.0.2, set the value back to 1000002 and tap Check again. Changing the minimum does not downgrade any installed APK. Android asks the user to confirm installation.
+
+
+The updater downloads the public Koto-Holo.apk asset to private cache, checks the application ID, installed signer, increasing version and required minimum, then hands a read-only URI to Android. If Android requests permission to install from this source, return to the app and tap Install update again. This flow is for direct APK distribution. A store build needs its own update integration.
+
+Run npm run build:android-ui and node scripts/check-android-update.mjs with Playwright Chromium installed for the simulated UI checks. On a test phone verify a fresh install, an upgrade over the previous build, cancellation and reopening after installation. Test a mandatory release against a staging minimum before raising the live minimum.
